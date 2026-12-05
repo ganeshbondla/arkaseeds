@@ -34,7 +34,7 @@ export function PublicLayout() {
         {t('a11y.skip')}
       </a>
       <Header />
-      <main id="main" className="has-mobile-actions" tabIndex={-1}>
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

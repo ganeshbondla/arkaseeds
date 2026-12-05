@@ -5,6 +5,7 @@ import { isLang, LANG_META, LANGS, pickText, type ImageDTO, type Lang, type Prod
 import { config } from '../config';
 import { prisma } from '../db';
 import { esc, jsonForScript } from '../lib/escape';
+import { getCredit } from '../lib/credit';
 import { getCatalog, queryProducts, toCard } from '../services/catalog';
 import { getSettings } from '../services/settings';
 import { buildSite } from '../routes/public';
@@ -114,6 +115,13 @@ function cardsHtml(items: ProductCardDTO[], lang: Lang) {
     .join('')}</ul>`;
 }
 
+function creditHtml(site: SiteDTO): string {
+  const c = site.credit;
+  if (!c) return '';
+  const name = c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a>` : esc(c.name);
+  return `<p>${esc(c.text)} ${name}</p>`;
+}
+
 function shell(site: SiteDTO, lang: Lang, inner: string) {
   const u = UI[lang];
   const nav = [
@@ -123,7 +131,7 @@ function shell(site: SiteDTO, lang: Lang, inner: string) {
     `<a href="/${lang}/about">${esc(u.about)}</a>`,
     `<a href="/${lang}/contact">${esc(u.contact)}</a>`,
   ].join(' | ');
-  return `<div class="ssr-content"><header><p><strong>${esc(site.settings.companyName)}</strong> – ${esc(site.settings.tagline)}</p><nav>${nav}</nav></header><main>${inner}</main><footer><p>${esc(site.settings.address)}</p><p>${esc(u.phone)}: <a href="tel:${esc(site.settings.phone.replace(/\s/g, ''))}">${esc(site.settings.phone)}</a> · ${esc(u.email)}: <a href="mailto:${esc(site.settings.email)}">${esc(site.settings.email)}</a></p></footer></div>`;
+  return `<div class="ssr-content"><header><p><strong>${esc(site.settings.companyName)}</strong> – ${esc(site.settings.tagline)}</p><nav>${nav}</nav></header><main>${inner}</main><footer><p>${esc(site.settings.address)}</p><p>${esc(u.phone)}: <a href="tel:${esc(site.settings.phone.replace(/\s/g, ''))}">${esc(site.settings.phone)}</a> · ${esc(u.email)}: <a href="mailto:${esc(site.settings.email)}">${esc(site.settings.email)}</a></p>${creditHtml(site)}</footer></div>`;
 }
 
 async function buildPage(lang: Lang, rest: string[], req: Request): Promise<PageMeta> {
@@ -317,6 +325,8 @@ function headHtml(meta: PageMeta, lang: Lang, settings: Awaited<ReturnType<typeo
           `<link rel="alternate" hreflang="x-default" href="${esc(`${config.publicUrl}/en${meta.canonicalPath}`)}">`,
         ]
       : []),
+    getCredit(lang) ? `<meta name="designer" content="${esc(getCredit(lang)!.name)}">` : '',
+    getCredit(lang) ? '<link rel="author" href="/humans.txt">' : '',
     `<meta property="og:site_name" content="${esc(settings['company.name'])}">`,
     `<meta property="og:type" content="${meta.type === 'product' ? 'product' : 'website'}">`,
     `<meta property="og:title" content="${esc(meta.title)}">`,

@@ -5,6 +5,7 @@ import { lp, useLang } from '../lib/lang';
 import { telHref, waLink } from '../lib/format';
 import { Icon } from './Icon';
 import { LogoMark } from './Logo';
+import { Credit } from './Credit';
 
 export function Footer() {
   const lang = useLang();
@@ -14,7 +15,7 @@ export function Footer() {
   const footerText = (site?.content.footer?.data as { text?: string } | undefined)?.text;
   const social = Object.entries(s?.social ?? {}).filter(([, v]) => v);
   return (
-    <footer className="site-footer pt-5">
+    <footer className="site-footer has-mobile-actions pt-5">
       <div className="container">
         <div className="row g-4 pb-4">
           <div className="col-lg-4">
@@ -85,9 +86,10 @@ export function Footer() {
             )}
           </div>
         </div>
-        <div className="footer-bottom py-3 d-flex flex-column flex-md-row justify-content-between gap-2">
+        <div className="footer-bottom py-3 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-2">
           <span>© {new Date().getFullYear()} {s?.companyName || 'Arka Seeds'}. {t('footer.rights')}</span>
           <span>{s?.secondaryTagline}</span>
+          <Credit credit={site?.credit} className="w-100 text-md-center small opacity-75" />
         </div>
       </div>
     </footer>

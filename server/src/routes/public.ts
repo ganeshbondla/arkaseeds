@@ -10,6 +10,7 @@ import {
 } from '@arka/shared';
 import { prisma } from '../db';
 import { cache } from '../lib/cache';
+import { getCredit } from '../lib/credit';
 import { hashIp } from '../lib/crypto';
 import { ah, notFound, parse } from '../lib/http';
 import { langOf } from '../lib/i18n';
@@ -29,7 +30,7 @@ publicRouter.use((req, res, next) => {
 export async function buildSite(lang: ReturnType<typeof langOf>): Promise<SiteDTO> {
   return cache.wrap(`site:${lang}`, 5 * 60_000, async () => {
     const [settings, catalog, content] = await Promise.all([publicSettings(lang), getCatalog(lang), getContent(lang)]);
-    return { lang, settings, categories: catalog.categories.filter((c) => c.productCount > 0), content };
+    return { lang, settings, categories: catalog.categories.filter((c) => c.productCount > 0), content, credit: getCredit(lang) };
   });
 }
 

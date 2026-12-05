@@ -12,6 +12,7 @@ export default defineConfig({
       '/uploads': API,
       '/sitemap.xml': API,
       '/robots.txt': API,
+      '/humans.txt': API,
     },
   },
   css: {

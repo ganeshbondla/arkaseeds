@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, apiFetch, clearApiCache } from '../lib/api';
+import type { CreditDTO } from '@arka/shared';
 
 export { ApiError };
 
@@ -79,4 +80,21 @@ export function errorText(e: unknown): string {
     return e.message;
   }
   return (e as Error)?.message || 'Something went wrong';
+}
+
+// Developer credit (from the server .env), fetched once per page load
+let creditPromise: Promise<CreditDTO | null> | null = null;
+export function useCredit(): CreditDTO | null {
+  const [credit, setCredit] = useState<CreditDTO | null>(null);
+  useEffect(() => {
+    creditPromise ??= adminApi.get<{ credit: CreditDTO | null }>('/auth/credit').then((r) => r.credit).catch(() => null);
+    let alive = true;
+    void creditPromise.then((c) => {
+      if (alive) setCredit(c);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return credit;
 }

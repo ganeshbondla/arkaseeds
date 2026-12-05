@@ -121,11 +121,19 @@ export interface ContentBlockDTO {
   data: Record<string, unknown>;
 }
 
+export interface CreditDTO {
+  /** e.g. "Designed & developed by" */
+  text: string;
+  name: string;
+  url: string | null;
+}
+
 export interface SiteDTO {
   lang: Lang;
   settings: SiteSettingsPublic;
   categories: CategorySummary[];
   content: Record<string, ContentBlockDTO>;
+  credit: CreditDTO | null;
 }
 
 export interface Paginated<T> {

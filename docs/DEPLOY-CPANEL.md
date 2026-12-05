@@ -75,6 +75,10 @@ Add these **Environment variables** (or put them in `arkaseeds-app/.env`, copied
 | `CRON_TOKEN` | random string for the cron job below |
 | `SEED_ADMIN_EMAIL` | your email – the first admin, created on first start |
 | `SEED_ADMIN_PASSWORD` | at least 10 characters with letters and numbers (remove it after the first login) |
+| `CREDIT_NAME` | *optional* – developer/agency name for the "Designed & developed by …" credit (empty = hidden) |
+| `CREDIT_URL` | *optional* – link for the credit, e.g. `https://www.xyzcompany.com` |
+| `CREDIT_TEXT` | *optional* – wording before the name, e.g. `Designed & maintained by` (default `Designed & developed by`) |
+| `CREDIT_TEXT_TE` / `CREDIT_TEXT_HI` | *optional* – Telugu / Hindi wording for the credit |
 
 Random strings: run `openssl rand -hex 32` in cPanel → Terminal, or use a password generator.
 

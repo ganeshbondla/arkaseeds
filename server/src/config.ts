@@ -14,6 +14,12 @@ const schema = z.object({
   CLIENT_DIST: z.string().optional(),
   CRON_TOKEN: z.string().optional().default(''),
   TRUST_PROXY: z.string().optional().default('1'),
+  // "Designed & developed by XYZ" credit shown on the website, admin and emails. Leave CREDIT_NAME empty to hide it.
+  CREDIT_NAME: z.string().optional().default(''),
+  CREDIT_URL: z.string().optional().default(''),
+  CREDIT_TEXT: z.string().optional().default(''),
+  CREDIT_TEXT_TE: z.string().optional().default(''),
+  CREDIT_TEXT_HI: z.string().optional().default(''),
 });
 
 const parsed = schema.safeParse(process.env);

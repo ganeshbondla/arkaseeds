@@ -14,10 +14,16 @@ import {
   type AuthedRequest,
 } from '../../lib/auth';
 import { passwordSchema } from './schemas';
+import { getCredit } from '../../lib/credit';
 
 export const authRouter = Router();
 
 const loginLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many login attempts, try again later' } });
+
+// Public: developer credit for the login screen and admin sidebar
+authRouter.get('/credit', (_req, res) => {
+  res.json({ credit: getCredit('en') });
+});
 
 authRouter.post(
   '/login',

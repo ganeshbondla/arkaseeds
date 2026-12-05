@@ -12,6 +12,7 @@ import { systemRouter } from './routes/system';
 import { adminRouter } from './routes/admin';
 import { renderPage, robotsTxt, sitemapXml } from './seo/render';
 import { cache } from './lib/cache';
+import { getCredit } from './lib/credit';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -61,6 +62,12 @@ export function createApp() {
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').setHeader('Cache-Control', 'public, max-age=3600');
     res.send(robotsTxt());
+  });
+  app.get('/humans.txt', (_req, res) => {
+    const c = getCredit('en');
+    if (!c) return void res.status(404).type('text/plain').send('Not found');
+    res.type('text/plain').setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(`/* TEAM */\n${c.text}: ${c.name}${c.url ? `\nSite: ${c.url}` : ''}\n`);
   });
   app.get('/sitemap.xml', async (_req, res, next) => {
     try {

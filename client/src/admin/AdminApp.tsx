@@ -3,7 +3,8 @@ import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'reac
 import Offcanvas from 'react-bootstrap/Offcanvas';
 import { Icon } from '../components/Icon';
 import { LogoMark } from '../components/Logo';
-import { adminApi, setUnauthorizedHandler } from './api';
+import { adminApi, setUnauthorizedHandler, useCredit } from './api';
+import { Credit } from '../components/Credit';
 import { Loading, ToastProvider } from './ui';
 import type { AdminUser } from './types';
 import Login from './pages/Login';
@@ -66,6 +67,7 @@ function SideNav({ admin, onNavigate }: { admin: AdminUser; onNavigate?: () => v
 function Shell({ auth }: { auth: AuthState }) {
   const [menu, setMenu] = useState(false);
   const loc = useLocation();
+  const credit = useCredit();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
@@ -83,11 +85,13 @@ function Shell({ auth }: { auth: AuthState }) {
         <aside className="adm-side d-none d-lg-flex">
           {brand}
           <SideNav admin={auth.admin} />
+          <Credit credit={credit} className="adm-credit" />
         </aside>
         <Offcanvas show={menu} onHide={() => setMenu(false)} className="adm-offcanvas">
           <Offcanvas.Header closeButton>{brand}</Offcanvas.Header>
           <Offcanvas.Body>
             <SideNav admin={auth.admin} onNavigate={() => setMenu(false)} />
+            <Credit credit={credit} className="adm-credit" />
           </Offcanvas.Body>
         </Offcanvas>
         <div className="adm-main">
@@ -132,6 +136,12 @@ function Shell({ auth }: { auth: AuthState }) {
               </Routes>
             </Suspense>
           </main>
+          {credit && (
+            <footer className="adm-footer">
+              <span>© {new Date().getFullYear()} Arka Seeds</span>
+              <Credit credit={credit} />
+            </footer>
+          )}
         </div>
       </div>
     </AuthCtx.Provider>

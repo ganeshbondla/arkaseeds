@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { LogoMark } from '../../components/Logo';
-import { adminApi, errorText } from '../api';
+import { adminApi, errorText, useCredit } from '../api';
+import { Credit } from '../../components/Credit';
 import type { AdminUser } from '../types';
 
 export default function Login({ onLogin }: { onLogin: (a: AdminUser) => void }) {
@@ -8,6 +9,7 @@ export default function Login({ onLogin }: { onLogin: (a: AdminUser) => void }) 
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const credit = useCredit();
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -55,6 +57,7 @@ export default function Login({ onLogin }: { onLogin: (a: AdminUser) => void }) 
           <a href="/">← Back to website</a>
         </p>
       </form>
+      <Credit credit={credit} className="adm-login-credit" />
     </div>
   );
 }

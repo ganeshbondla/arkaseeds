@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer';
 import type { Lang } from '@arka/shared';
 import { prisma } from '../db';
 import { esc } from '../lib/escape';
+import { getCredit } from '../lib/credit';
 import { config } from '../config';
 import { getSettings, type SmtpSettings } from './settings';
 
@@ -82,13 +83,14 @@ export async function sendEnquiryEmails(enquiryId: number): Promise<void> {
     ['Page', enquiry.sourceUrl],
     ['Received', enquiry.createdAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })],
   ];
+  const credit = getCredit('en');
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#1b1b1b">
 <h2 style="color:#1f5e2e;margin:0 0 12px">New enquiry #${enquiry.id}</h2>
 <table cellpadding="6" style="border-collapse:collapse">${rows
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="border-bottom:1px solid #eee;color:#666;white-space:nowrap"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #eee">${esc(v).replace(/\n/g, '<br>')}</td></tr>`)
     .join('')}</table>
-<p style="margin-top:16px"><a href="tel:${esc(enquiry.phone)}">Call</a> · <a href="https://wa.me/91${esc(enquiry.phone.slice(-10))}">WhatsApp</a> · <a href="${esc(config.publicUrl)}/admin/enquiries/${enquiry.id}">Open in admin</a></p></div>`;
+<p style="margin-top:16px"><a href="tel:${esc(enquiry.phone)}">Call</a> · <a href="https://wa.me/91${esc(enquiry.phone.slice(-10))}">WhatsApp</a> · <a href="${esc(config.publicUrl)}/admin/enquiries/${enquiry.id}">Open in admin</a></p>${credit ? `<p style="margin-top:24px;color:#999;font-size:12px">${esc(credit.text)} ${credit.url ? `<a href="${esc(credit.url)}" style="color:#999">${esc(credit.name)}</a>` : esc(credit.name)}</p>` : ''}</div>`;
   const text = rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
 
   try {
