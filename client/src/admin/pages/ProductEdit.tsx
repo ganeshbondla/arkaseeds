@@ -393,7 +393,7 @@ export default function ProductEdit() {
                   <div key={i} className="adm-pack">
                     <div className="input-group input-group-sm">
                       <input className="form-control" inputMode="decimal" aria-label="Pack size" value={p.quantity ?? ''} onChange={(e) => upd({ quantity: e.target.value })} />
-                      <select className="form-select" style={{ flex: "0 0 4.75rem" }} aria-label="Unit" value={p.unit} onChange={(e) => upd({ unit: e.target.value as 'KG' | 'G' })}>
+                      <select className="form-select" style={{ flex: "0 0 5.75rem", minWidth: "5.75rem" }} aria-label="Unit" value={p.unit} onChange={(e) => upd({ unit: e.target.value as 'KG' | 'G' })}>
                         <option value="KG">kg</option>
                         <option value="G">g</option>
                       </select>
