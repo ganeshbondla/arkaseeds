@@ -13,7 +13,9 @@ export default function MediaLibrary() {
   const [sel, setSel] = useState<MediaRow | null>(null);
   const [alt, setAlt] = useState<I18n>({});
   const { busy, run } = useAction();
-  useEffect(() => setAlt(sel?.alt || {}), [sel]);
+  useEffect(() => {
+    setAlt(sel?.alt || {});
+  }, [sel]);
 
   const pages = data ? Math.ceil(data.total / data.pageSize) : 1;
   return (

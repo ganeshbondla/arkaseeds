@@ -15,7 +15,9 @@ export function Header() {
   const { site, openEnquiry } = useSite();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   const s = site?.settings;
 
   const links = [

@@ -21,7 +21,9 @@ export default function ProductDetail() {
   const { site, openEnquiry, compare, toggleCompare } = useSite();
   const { data: p, error, loading, retry } = useApi<ProductDetailDTO>(api(`/products/${slug}`, lang));
   const [imgIdx, setImgIdx] = useState(0);
-  useEffect(() => setImgIdx(0), [slug]);
+  useEffect(() => {
+    setImgIdx(0);
+  }, [slug]);
 
   useDocumentMeta(p && site ? `${p.name}${p.alias && p.alias !== p.name ? ` (${p.alias})` : ''} – ${p.categoryName} | ${site.settings.companyName}` : undefined, p?.tagline);
 

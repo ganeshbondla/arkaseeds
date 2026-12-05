@@ -15,7 +15,9 @@ export default function EnquiryDetail() {
   const { data, setData, error, reload } = useAdminData<EnquiryRow>(`/enquiries/${id}`);
   const [notes, setNotes] = useState('');
   const { busy, run } = useAction();
-  useEffect(() => setNotes(data?.adminNotes || ''), [data?.adminNotes]);
+  useEffect(() => {
+    setNotes(data?.adminNotes || '');
+  }, [data?.adminNotes]);
   if (error) return <ErrorBox error={error} onRetry={reload} />;
   if (!data) return <Loading />;
 

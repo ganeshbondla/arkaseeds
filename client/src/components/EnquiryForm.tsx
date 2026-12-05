@@ -38,7 +38,9 @@ export function EnquiryForm({ initialProductIds = [], compact = false }: Props) 
   const [result, setResult] = useState<EnquiryResultDTO | null>(null);
   const [serverError, setServerError] = useState('');
 
-  useEffect(() => setProductIds(initialProductIds), [initialProductIds.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    setProductIds(initialProductIds);
+  }, [initialProductIds.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const grouped = useMemo(() => {
     const m = new Map<string, ProductCardDTO[]>();

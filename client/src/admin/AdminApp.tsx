@@ -66,7 +66,9 @@ function SideNav({ admin, onNavigate }: { admin: AdminUser; onNavigate?: () => v
 function Shell({ auth }: { auth: AuthState }) {
   const [menu, setMenu] = useState(false);
   const loc = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [loc.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
   const brand = (
     <a href="/" className="adm-brand" target="_blank" rel="noopener">
       <LogoMark size={30} />
