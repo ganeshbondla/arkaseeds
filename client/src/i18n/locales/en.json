@@ -1,0 +1,50 @@
+{
+  "nav": { "home": "Home", "seeds": "Our Seeds", "about": "About Us", "contact": "Contact", "compare": "Compare", "menu": "Menu", "close": "Close" },
+  "common": {
+    "callNow": "Call Now", "call": "Call", "whatsapp": "WhatsApp", "enquire": "Enquire", "enquireNow": "Enquire Now",
+    "viewDetails": "View details", "explore": "Explore Seeds", "allSeeds": "All Seeds", "loading": "Loading…",
+    "error": "Something went wrong. Please try again.", "retry": "Try again", "notFound": "Page not found",
+    "notFoundText": "The page you are looking for does not exist or has moved.", "goHome": "Go to home page",
+    "packSize": "Pack size", "price": "Price", "mrp": "MRP", "contactForPrice": "Contact for price",
+    "featured": "Featured", "related": "Related varieties", "specification": "Specification",
+    "addToCompare": "Compare", "inCompare": "Added", "compareNow": "Compare now ({{count}})", "clear": "Clear",
+    "search": "Search", "searchPlaceholder": "Search varieties, e.g. RNR, long slender, 120 days",
+    "filters": "Filters", "allCategories": "All", "season": "Season", "duration": "Crop duration", "anyDuration": "Any duration",
+    "upToDays": "Up to {{count}} days", "noResults": "No varieties match these filters.", "clearFilters": "Clear filters",
+    "varieties_one": "{{count}} variety", "varieties_other": "{{count}} varieties",
+    "language": "Language", "share": "Share", "shareWhatsApp": "Share on WhatsApp", "copied": "Link copied",
+    "days": "days", "breadcrumb": "Breadcrumb", "viewAll": "View all"
+  },
+  "home": {
+    "categoriesTitle": "Our Seeds", "categoriesSubtitle": "Choose a crop to see all our varieties and their specifications.",
+    "featuredTitle": "Featured varieties", "featuredSubtitle": "Popular choices for this season",
+    "statVarieties": "Seed varieties", "statCrops": "Crops", "statSeasons": "Kharif & Rabi", "statSeasonsLabel": "Seasons"
+  },
+  "product": {
+    "packsAvailable": "Available packs", "enquireAbout": "Enquire about {{name}}",
+    "whatsappAbout": "Hi Arka Seeds, I am interested in {{name}}. Please share details.",
+    "otherVarieties": "Other varieties you may like", "back": "Back to {{name}}"
+  },
+  "compare": {
+    "title": "Compare varieties", "subtitle": "Pick up to 3 varieties from the same crop to compare their specifications side by side.",
+    "empty": "Choose varieties to compare.", "pick": "Add a variety", "onlyDifferences": "Show only differences",
+    "maxReached": "You can compare up to 3 varieties.", "sameCategory": "Compare varieties of the same crop.", "remove": "Remove"
+  },
+  "contact": {
+    "title": "Contact Us", "subtitle": "Call, WhatsApp or send us your enquiry – we will get back to you soon.",
+    "address": "Address", "phone": "Phone", "email": "Email", "getDirections": "Get directions", "mapTitle": "Arka Seeds location map"
+  },
+  "form": {
+    "title": "Send an enquiry", "name": "Your name", "phone": "Mobile number", "email": "Email", "village": "Village / Mandal",
+    "district": "District", "state": "State", "products": "Seed varieties", "productsHint": "Select one or more (optional)",
+    "quantity": "Quantity needed", "quantityPlaceholder": "e.g. 20 bags", "message": "Message", "optional": "optional",
+    "submit": "Send enquiry", "sending": "Sending…", "name_required": "Please enter your name",
+    "phone_invalid": "Please enter a valid 10-digit mobile number", "email_invalid": "Please enter a valid email",
+    "successTitle": "Thank you, {{name}}!", "successText": "We have received your enquiry and will contact you soon.",
+    "sendWhatsApp": "Also send on WhatsApp", "whatsappHint": "Opens WhatsApp with your details filled in – just press send.",
+    "error": "Could not send your enquiry. Please try again or call us.", "privacy": "We use your details only to reply to your enquiry.",
+    "defaultState": "Telangana", "close": "Close"
+  },
+  "footer": { "quickLinks": "Quick links", "ourSeeds": "Our seeds", "contactUs": "Contact us", "rights": "All rights reserved." },
+  "a11y": { "skip": "Skip to content", "openMenu": "Open menu", "switchLanguage": "Change language" }
+}

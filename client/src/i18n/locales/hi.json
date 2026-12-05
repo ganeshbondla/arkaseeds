@@ -1,0 +1,50 @@
+{
+  "nav": { "home": "होम", "seeds": "हमारे बीज", "about": "हमारे बारे में", "contact": "संपर्क", "compare": "तुलना", "menu": "मेनू", "close": "बंद करें" },
+  "common": {
+    "callNow": "अभी कॉल करें", "call": "कॉल", "whatsapp": "व्हाट्सऐप", "enquire": "पूछताछ", "enquireNow": "अभी पूछताछ करें",
+    "viewDetails": "विवरण देखें", "explore": "बीज देखें", "allSeeds": "सभी बीज", "loading": "लोड हो रहा है…",
+    "error": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।", "retry": "फिर से प्रयास करें", "notFound": "पेज नहीं मिला",
+    "notFoundText": "आप जो पेज ढूंढ रहे हैं वह मौजूद नहीं है या हटा दिया गया है।", "goHome": "होम पेज पर जाएँ",
+    "packSize": "पैक आकार", "price": "कीमत", "mrp": "MRP", "contactForPrice": "कीमत के लिए संपर्क करें",
+    "featured": "विशेष", "related": "संबंधित किस्में", "specification": "विवरण",
+    "addToCompare": "तुलना करें", "inCompare": "जोड़ा गया", "compareNow": "अभी तुलना करें ({{count}})", "clear": "हटाएँ",
+    "search": "खोजें", "searchPlaceholder": "किस्में खोजें, जैसे RNR, लंबा पतला, 120 दिन",
+    "filters": "फ़िल्टर", "allCategories": "सभी", "season": "मौसम", "duration": "फसल अवधि", "anyDuration": "कोई भी अवधि",
+    "upToDays": "{{count}} दिन तक", "noResults": "इन फ़िल्टर से कोई किस्म नहीं मिली।", "clearFilters": "फ़िल्टर हटाएँ",
+    "varieties_one": "{{count}} किस्म", "varieties_other": "{{count}} किस्में",
+    "language": "भाषा", "share": "शेयर करें", "shareWhatsApp": "व्हाट्सऐप पर शेयर करें", "copied": "लिंक कॉपी हो गया",
+    "days": "दिन", "breadcrumb": "ब्रेडक्रंब", "viewAll": "सभी देखें"
+  },
+  "home": {
+    "categoriesTitle": "हमारे बीज", "categoriesSubtitle": "सभी किस्में और उनका विवरण देखने के लिए फसल चुनें।",
+    "featuredTitle": "विशेष किस्में", "featuredSubtitle": "इस मौसम की लोकप्रिय पसंद",
+    "statVarieties": "बीज किस्में", "statCrops": "फसलें", "statSeasons": "खरीफ और रबी", "statSeasonsLabel": "मौसम"
+  },
+  "product": {
+    "packsAvailable": "उपलब्ध पैक", "enquireAbout": "{{name}} के बारे में पूछताछ करें",
+    "whatsappAbout": "नमस्ते अर्का सीड्स, मुझे {{name}} में रुचि है। कृपया विवरण भेजें।",
+    "otherVarieties": "आपको पसंद आ सकने वाली अन्य किस्में", "back": "{{name}} पर वापस जाएँ"
+  },
+  "compare": {
+    "title": "किस्मों की तुलना", "subtitle": "एक ही फसल की 3 किस्में तक चुनें और उनके विवरण की साथ-साथ तुलना करें।",
+    "empty": "तुलना के लिए किस्में चुनें।", "pick": "किस्म जोड़ें", "onlyDifferences": "केवल अंतर दिखाएँ",
+    "maxReached": "आप 3 किस्मों तक की तुलना कर सकते हैं।", "sameCategory": "एक ही फसल की किस्मों की तुलना करें।", "remove": "हटाएँ"
+  },
+  "contact": {
+    "title": "संपर्क करें", "subtitle": "कॉल करें, व्हाट्सऐप करें या अपनी पूछताछ भेजें – हम जल्द ही संपर्क करेंगे।",
+    "address": "पता", "phone": "फ़ोन", "email": "ईमेल", "getDirections": "रास्ता देखें", "mapTitle": "अर्का सीड्स स्थान मानचित्र"
+  },
+  "form": {
+    "title": "पूछताछ भेजें", "name": "आपका नाम", "phone": "मोबाइल नंबर", "email": "ईमेल", "village": "गाँव / मंडल",
+    "district": "जिला", "state": "राज्य", "products": "बीज किस्में", "productsHint": "एक या अधिक चुनें (वैकल्पिक)",
+    "quantity": "आवश्यक मात्रा", "quantityPlaceholder": "जैसे 20 बैग", "message": "संदेश", "optional": "वैकल्पिक",
+    "submit": "पूछताछ भेजें", "sending": "भेजा जा रहा है…", "name_required": "कृपया अपना नाम लिखें",
+    "phone_invalid": "कृपया सही 10 अंकों का मोबाइल नंबर लिखें", "email_invalid": "कृपया सही ईमेल लिखें",
+    "successTitle": "धन्यवाद, {{name}}!", "successText": "हमें आपकी पूछताछ मिल गई है। हम जल्द ही आपसे संपर्क करेंगे।",
+    "sendWhatsApp": "व्हाट्सऐप पर भी भेजें", "whatsappHint": "आपके विवरण के साथ व्हाट्सऐप खुलेगा – बस भेजें दबाएँ।",
+    "error": "आपकी पूछताछ नहीं भेजी जा सकी। कृपया फिर से प्रयास करें या हमें कॉल करें।", "privacy": "हम आपके विवरण का उपयोग केवल आपकी पूछताछ का उत्तर देने के लिए करते हैं।",
+    "defaultState": "तेलंगाना", "close": "बंद करें"
+  },
+  "footer": { "quickLinks": "त्वरित लिंक", "ourSeeds": "हमारे बीज", "contactUs": "संपर्क करें", "rights": "सर्वाधिकार सुरक्षित।" },
+  "a11y": { "skip": "सामग्री पर जाएँ", "openMenu": "मेनू खोलें", "switchLanguage": "भाषा बदलें" }
+}
