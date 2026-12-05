@@ -45,6 +45,10 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     return;
   }
   const e = err as { code?: string; type?: string; status?: number; message?: string };
+  if (typeof e?.status === 'number' && e.status >= 400 && e.status < 500 && e.type !== 'entity.too.large') {
+    res.status(e.status).json({ error: e.status === 404 ? 'Not found' : e.message || 'Bad request' });
+    return;
+  }
   if (e?.type === 'entity.too.large' || e?.code === 'LIMIT_FILE_SIZE') {
     res.status(413).json({ error: 'File too large' });
     return;

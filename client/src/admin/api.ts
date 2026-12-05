@@ -66,11 +66,14 @@ export function useAdminData<T>(path: string | null) {
 
 export function errorText(e: unknown): string {
   if (e instanceof ApiError) {
-    const details = e.details as { path?: (string | number)[]; message?: string }[] | undefined;
+    const details = e.details as { path?: string | (string | number)[]; message?: string }[] | undefined;
     if (Array.isArray(details) && details.length) {
       return details
         .slice(0, 5)
-        .map((d) => (d.path?.length ? `${d.path.join('.')}: ${d.message}` : d.message))
+        .map((d) => {
+          const where = Array.isArray(d.path) ? d.path.join('.') : d.path;
+          return where ? `${where}: ${d.message}` : d.message;
+        })
         .join('\n');
     }
     return e.message;

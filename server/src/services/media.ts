@@ -68,6 +68,36 @@ function detectType(buf: Buffer): 'jpeg' | 'png' | 'webp' | 'gif' | 'avif' | nul
   return null;
 }
 
+/** Reads width/height from the image header (fallback when sharp is not installed). */
+export function readImageSize(buf: Buffer, kind: ReturnType<typeof detectType>): { width: number; height: number } | null {
+  try {
+    if (kind === 'png') return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    if (kind === 'gif') return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    if (kind === 'webp') {
+      const chunk = buf.subarray(12, 16).toString('ascii');
+      if (chunk === 'VP8X') return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+      if (chunk === 'VP8L') {
+        const b = buf.readUInt32LE(21);
+        return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
+      }
+      if (chunk === 'VP8 ') return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+    }
+    if (kind === 'jpeg') {
+      let i = 2;
+      while (i < buf.length) {
+        if (buf[i] !== 0xff) return null;
+        const marker = buf[i + 1]!;
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+        i += 2 + len;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export interface ProcessOptions {
   originalName: string;
   folder: string;
@@ -119,6 +149,11 @@ export async function processAndStore(buf: Buffer, opts: ProcessOptions): Promis
     // No sharp: store the (browser-resized) file as-is.
     width = Math.round(opts.clientWidth || 0);
     height = Math.round(opts.clientHeight || 0);
+    if (!width || !height) {
+      const size = readImageSize(buf, kind);
+      width = size?.width ?? 0;
+      height = size?.height ?? 0;
+    }
     if (!width || !height) throw badRequest('Image size missing (browser resize required on this server)');
     const ext = kind === 'jpeg' ? 'jpg' : kind;
     const file = `${folder}/${base}-${width}.${ext}`;

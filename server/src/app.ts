@@ -72,7 +72,8 @@ export function createApp() {
   });
 
   // Built React app (production). In development Vite serves the client.
-  const root = path.resolve(here, '..');
+  // APP_ROOT is set by app.cjs in the bundled release (code lives in dist/chunks there)
+  const root = process.env.APP_ROOT || path.resolve(here, '..');
   const publicDir = firstExisting([config.CLIENT_DIST, path.join(root, 'public'), path.resolve(root, '../client/dist')], '.');
   const templateDir = firstExisting(
     [config.CLIENT_DIST && path.join(config.CLIENT_DIST, '../template'), path.join(root, 'template'), path.resolve(root, '../client/dist')],
