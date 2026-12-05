@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+*.log
+.env
+.env.*
+!.env.example
+server/src/generated/
+server/uploads/
+server/data/
+coverage/
+playwright-report/
+test-results/
+.DS_Store

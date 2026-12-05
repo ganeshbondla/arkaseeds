@@ -1,0 +1,321 @@
+// Arka Seeds database schema.
+// Works with MySQL 8+ and MariaDB 10.6+ (typical cPanel hosts).
+// Translatable text is stored as JSON maps: { "en": "...", "te": "...", "hi": "..." }.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum FieldType {
+  TEXT
+  LONGTEXT
+  LIST
+  RANGE
+  SEASON_DURATION
+  SELECT
+  MULTISELECT
+  SEASONS
+  NUMBER
+  URL
+}
+
+enum PackUnit {
+  KG
+  G
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  CLOSED
+  SPAM
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  EDITOR
+}
+
+model Category {
+  id             Int        @id @default(autoincrement())
+  slug           String     @unique @db.VarChar(100)
+  /// { en, te, hi }
+  name           Json
+  /// Side label shown on cards, e.g. "IMPROVED PADDY"
+  sideLabel      Json
+  description    Json?
+  seoTitle       Json?
+  seoDescription Json?
+  accentColor    String     @default("#1f5e2e") @db.VarChar(20)
+  imageId        Int?
+  image          Media?     @relation("CategoryImage", fields: [imageId], references: [id], onDelete: SetNull)
+  sortOrder      Int        @default(0)
+  isActive       Boolean    @default(true)
+  fields         SpecField[]
+  products       Product[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+/// A field in a category's specification template.
+/// categoryId = null makes it a global field available to every category.
+model SpecField {
+  id           Int               @id @default(autoincrement())
+  categoryId   Int?
+  category     Category?         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  key          String            @db.VarChar(60)
+  type         FieldType
+  /// { en, te, hi }
+  label        Json
+  /// Unit label per language, e.g. { en: "cm", te: "సెం.మీ.", hi: "सेमी" }
+  unit         Json?
+  helpText     Json?
+  sortOrder    Int               @default(0)
+  isRequired   Boolean           @default(false)
+  showOnCard   Boolean           @default(false)
+  isFilterable Boolean           @default(false)
+  isComparable Boolean           @default(true)
+  isActive     Boolean           @default(true)
+  options      SpecFieldOption[]
+  values       ProductSpecValue[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([categoryId, key])
+  @@index([categoryId, sortOrder])
+}
+
+model SpecFieldOption {
+  id        Int       @id @default(autoincrement())
+  fieldId   Int
+  field     SpecField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  key       String    @db.VarChar(60)
+  label     Json
+  sortOrder Int       @default(0)
+
+  @@unique([fieldId, key])
+}
+
+model Product {
+  id               Int                @id @default(autoincrement())
+  categoryId       Int
+  category         Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  slug             String             @unique @db.VarChar(120)
+  name             Json
+  /// e.g. { en: "Telangana Sona" }
+  alias            Json?
+  tagline          Json?
+  shortDescription Json?
+  description      Json?
+  seoTitle         Json?
+  seoDescription   Json?
+  accentColor      String             @default("#1f5e2e") @db.VarChar(20)
+  isFeatured       Boolean            @default(false)
+  isActive         Boolean            @default(true)
+  sortOrder        Int                @default(0)
+  /// null = follow the global "show prices" setting
+  showPrice        Boolean?
+  /// Derived from the crop duration spec; used for filters and sorting
+  durationMinDays  Int?
+  durationMaxDays  Int?
+  specValues       ProductSpecValue[]
+  images           ProductImage[]
+  packs            ProductPack[]
+  badges           ProductBadge[]
+  enquiries        EnquiryProduct[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([categoryId, isActive, sortOrder])
+  @@index([isFeatured, isActive])
+}
+
+model ProductSpecValue {
+  id        Int       @id @default(autoincrement())
+  productId Int
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  fieldId   Int
+  field     SpecField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  /// Language-neutral part: numbers, option keys, season flags
+  data      Json?
+  /// Per-language part: { en: { text, items, qualifier, note }, te: {...}, hi: {...} }
+  text      Json?
+
+  @@unique([productId, fieldId])
+  @@index([fieldId])
+}
+
+model Media {
+  id           Int            @id @default(autoincrement())
+  originalName String         @db.VarChar(255)
+  /// base path without extension, relative to the uploads folder, e.g. "products/2026/12/rnr-15048-ab12cd"
+  basePath     String         @db.VarChar(255)
+  /// [{ w: 400, file: "....-400.webp" }, ...] plus fallback
+  variants     Json
+  width        Int
+  height       Int
+  size         Int
+  mime         String         @db.VarChar(60)
+  color        String?        @db.VarChar(20)
+  alt          Json?
+  productImages ProductImage[]
+  categories   Category[]     @relation("CategoryImage")
+  createdAt    DateTime       @default(now())
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  mediaId   Int
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  @@index([productId, sortOrder])
+}
+
+model ProductPack {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Decimal  @db.Decimal(10, 3)
+  unit      PackUnit
+  price     Decimal? @db.Decimal(10, 2)
+  mrp       Decimal? @db.Decimal(10, 2)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+
+  @@index([productId, sortOrder])
+}
+
+model Badge {
+  id        Int            @id @default(autoincrement())
+  key       String         @unique @db.VarChar(60)
+  label     Json
+  /// icon name from the site's icon set
+  icon      String         @default("leaf") @db.VarChar(40)
+  sortOrder Int            @default(0)
+  products  ProductBadge[]
+}
+
+model ProductBadge {
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  badgeId   Int
+  badge     Badge   @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@id([productId, badgeId])
+}
+
+model Enquiry {
+  id            Int              @id @default(autoincrement())
+  name          String           @db.VarChar(120)
+  phone         String           @db.VarChar(20)
+  email         String?          @db.VarChar(160)
+  village       String?          @db.VarChar(120)
+  district      String?          @db.VarChar(120)
+  state         String?          @db.VarChar(80)
+  quantity      String?          @db.VarChar(60)
+  message       String?          @db.Text
+  lang          String           @default("en") @db.VarChar(5)
+  sourceUrl     String?          @db.VarChar(500)
+  status        EnquiryStatus    @default(NEW)
+  adminNotes    String?          @db.Text
+  emailStatus   EmailStatus      @default(PENDING)
+  emailAttempts Int              @default(0)
+  emailError    String?          @db.VarChar(500)
+  ipHash        String?          @db.VarChar(64)
+  userAgent     String?          @db.VarChar(300)
+  products      EnquiryProduct[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([status, createdAt])
+  @@index([emailStatus])
+  @@index([createdAt])
+}
+
+model EnquiryProduct {
+  enquiryId Int
+  enquiry   Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([enquiryId, productId])
+}
+
+model Setting {
+  key       String   @id @db.VarChar(80)
+  value     Json
+  isSecret  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+/// Editable content: home hero, "why Arka" items, about page, footer text...
+model ContentBlock {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique @db.VarChar(80)
+  type      String   @db.VarChar(40)
+  /// Shape depends on type; translatable strings are { en, te, hi } maps
+  data      Json
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model Redirect {
+  id        Int      @id @default(autoincrement())
+  fromPath  String   @unique @db.VarChar(255)
+  toPath    String   @db.VarChar(255)
+  code      Int      @default(301)
+  hits      Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id           Int        @id @default(autoincrement())
+  name         String     @db.VarChar(120)
+  email        String     @unique @db.VarChar(160)
+  passwordHash String     @db.VarChar(100)
+  role         AdminRole  @default(EDITOR)
+  isActive     Boolean    @default(true)
+  /// incremented to invalidate existing sessions (logout everywhere / password change)
+  tokenVersion Int        @default(0)
+  failedLogins Int        @default(0)
+  lockedUntil  DateTime?
+  lastLoginAt  DateTime?
+  auditLogs    AuditLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int?
+  admin     Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action    String   @db.VarChar(40)
+  entity    String   @db.VarChar(40)
+  entityId  String?  @db.VarChar(40)
+  summary   String?  @db.VarChar(255)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entity, entityId])
+}
