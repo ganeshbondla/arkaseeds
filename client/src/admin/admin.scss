@@ -348,6 +348,7 @@ $adm-border: #e3e8e1;
 .adm-spec {
   padding: 0.85rem 0;
   border-bottom: 1px solid #f0f2ee;
+  > .form-label { display: block; }
   &:last-of-type { border-bottom: 0; }
 }
 .adm-minmax { max-width: 380px; }
