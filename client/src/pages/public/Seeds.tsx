@@ -102,10 +102,10 @@ export default function Seeds() {
               </div>
             </div>
             {durationOptions.length > 0 && (
-              <div className="col-sm-6 col-lg-3">
+              <div className="col-sm-6 col-lg-4">
                 <label htmlFor="dur" className="visually-hidden">{t('common.duration')}</label>
                 <select id="dur" className="form-select" value={durMax || ''} onChange={(e) => update('dur', e.target.value || null)}>
-                  <option value="">{`${t('common.duration')}: ${t('common.anyDuration')}`}</option>
+                  <option value="">{t('common.duration')}</option>
                   {durationOptions.map((d) => (
                     <option key={d} value={d}>{t('common.upToDays', { count: d })}</option>
                   ))}

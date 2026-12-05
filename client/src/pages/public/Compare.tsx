@@ -66,7 +66,7 @@ export default function Compare() {
         <div className="container">
           <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
             {slugs.length < 3 && (
-              <select className="form-select w-auto" value="" onChange={(e) => add(e.target.value)} aria-label={t('compare.pick')}>
+              <select className="form-select w-auto mw-100" value="" onChange={(e) => add(e.target.value)} aria-label={t('compare.pick')}>
                 <option value="">+ {t('compare.pick')}</option>
                 {candidates.map((p) => (
                   <option key={p.slug} value={p.slug}>

@@ -48,6 +48,7 @@ img { max-width: 100%; height: auto; }
   border-bottom: 1px solid rgba($arka-green, .08); min-height: var(--header-h);
   .navbar-brand { display: flex; align-items: center; gap: .6rem; color: $arka-green-dark; }
   .brand-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .02em; line-height: 1; }
+  .nav-link, .btn { white-space: nowrap; }
   .nav-link { font-weight: 600; color: $arka-ink; padding: .5rem .85rem !important; border-radius: .5rem;
     &.active, &:hover { color: $arka-green; background: rgba($arka-green, .06); }
   }
@@ -160,7 +161,7 @@ html[lang^='te'] .eyebrow, html[lang^='hi'] .eyebrow { letter-spacing: .02em; te
 
 /* ---------- Filters ---------- */
 .filter-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
-.chip { border: 1px solid $border-color; background: #fff; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; font-size: .9rem; color: $arka-ink; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; gap: .35rem;
+.chip { border: 1px solid $border-color; background: #fff; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; font-size: .9rem; color: $arka-ink; text-decoration: none; min-height: 40px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: .35rem;
   &:hover { border-color: $arka-leaf; color: $arka-green; }
   &.active, &[aria-pressed='true'] { background: $arka-green; border-color: $arka-green; color: #fff; }
   .count { opacity: .7; font-weight: 500; }

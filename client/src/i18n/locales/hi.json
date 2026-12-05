@@ -8,7 +8,7 @@
     "packSize": "पैक आकार", "price": "कीमत", "mrp": "MRP", "contactForPrice": "कीमत के लिए संपर्क करें",
     "featured": "विशेष", "related": "संबंधित किस्में", "specification": "विवरण",
     "addToCompare": "तुलना करें", "inCompare": "जोड़ा गया", "compareNow": "अभी तुलना करें ({{count}})", "clear": "हटाएँ",
-    "search": "खोजें", "searchPlaceholder": "किस्में खोजें, जैसे RNR, लंबा पतला, 120 दिन",
+    "search": "खोजें", "searchPlaceholder": "किस्में खोजें",
     "filters": "फ़िल्टर", "allCategories": "सभी", "season": "मौसम", "duration": "फसल अवधि", "anyDuration": "कोई भी अवधि",
     "upToDays": "{{count}} दिन तक", "noResults": "इन फ़िल्टर से कोई किस्म नहीं मिली।", "clearFilters": "फ़िल्टर हटाएँ",
     "varieties_one": "{{count}} किस्म", "varieties_other": "{{count}} किस्में",

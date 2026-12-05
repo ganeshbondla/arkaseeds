@@ -8,7 +8,7 @@
     "packSize": "ప్యాక్ పరిమాణం", "price": "ధర", "mrp": "MRP", "contactForPrice": "ధర కోసం సంప్రదించండి",
     "featured": "ప్రత్యేకం", "related": "సంబంధిత రకాలు", "specification": "వివరాలు",
     "addToCompare": "పోల్చండి", "inCompare": "జోడించబడింది", "compareNow": "ఇప్పుడు పోల్చండి ({{count}})", "clear": "తొలగించు",
-    "search": "వెతకండి", "searchPlaceholder": "రకాలను వెతకండి, ఉదా. RNR, సన్న గింజ, 120 రోజులు",
+    "search": "వెతకండి", "searchPlaceholder": "రకాలను వెతకండి",
     "filters": "ఫిల్టర్లు", "allCategories": "అన్నీ", "season": "సీజన్", "duration": "పంట కాలం", "anyDuration": "ఏ కాలమైనా",
     "upToDays": "{{count}} రోజుల వరకు", "noResults": "ఈ ఫిల్టర్లకు సరిపోయే రకాలు లేవు.", "clearFilters": "ఫిల్టర్లు తొలగించండి",
     "varieties_one": "{{count}} రకం", "varieties_other": "{{count}} రకాలు",

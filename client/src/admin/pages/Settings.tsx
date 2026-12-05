@@ -185,7 +185,7 @@ export default function Settings() {
 
           <Section id="email" title="Enquiry emails" help="When a visitor sends an enquiry it is saved here and emailed to the addresses below.">
             <Field label="Send enquiries to" htmlFor="rcpt" help="One or more emails, separated by commas. Empty = the public email above.">
-              <input id="rcpt" className="form-control" value={recipients} onChange={(e) => setRecipients(e.target.value)} placeholder="sales@example.com, owner@example.com" />
+              <input id="rcpt" className="form-control" value={recipients} onChange={(e) => setRecipients(e.target.value)} placeholder="sales@example.com" />
             </Field>
             <Switch id="autoreply" label="Send a thank-you email to the visitor (if they give an email)" checked={s['enquiry.autoReply']} onChange={(v) => set('enquiry.autoReply', v)} />
             <h3 className="adm-subhead">Mail server (SMTP)</h3>

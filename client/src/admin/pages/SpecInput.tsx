@@ -37,7 +37,7 @@ export function SpecInput({ field, value, onChange }: { field: SpecFieldRow; val
   const qualifierNote = (
     <div className="row g-2 mt-1">
       <div className="col-sm-5">
-        <input className="form-control form-control-sm" lang={lang} placeholder={ph('qualifier') || 'Word before, e.g. Medium / Tall'} aria-label="Word before the value" value={text.qualifier || ''} onChange={(e) => setText({ qualifier: e.target.value })} />
+        <input className="form-control form-control-sm" lang={lang} placeholder={ph('qualifier') || 'Word before, e.g. Medium'} aria-label="Word before the value" value={text.qualifier || ''} onChange={(e) => setText({ qualifier: e.target.value })} />
       </div>
       <div className="col-sm-7">
         <input className="form-control form-control-sm" lang={lang} placeholder={ph('note') || 'Note after, optional'} aria-label="Note" value={text.note || ''} onChange={(e) => setText({ note: e.target.value })} />
@@ -108,7 +108,7 @@ export function SpecInput({ field, value, onChange }: { field: SpecFieldRow; val
           ) : (
             <div className="d-grid gap-2">
               {SEASONS.map((s: Season) => (
-                <div key={s} className="d-flex align-items-center gap-2">
+                <div key={s} className="adm-season-row">
                   <span className="adm-season-label">{SEASON_LABELS[s].en}</span>
                   <MinMaxInputs id={`${id}-${s}`} value={isMM(data[s]) ? (data[s] as MinMax) : null} unit={unit || 'days'} onChange={(v) => setData({ [s]: v })} />
                 </div>

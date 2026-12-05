@@ -8,7 +8,7 @@
     "packSize": "Pack size", "price": "Price", "mrp": "MRP", "contactForPrice": "Contact for price",
     "featured": "Featured", "related": "Related varieties", "specification": "Specification",
     "addToCompare": "Compare", "inCompare": "Added", "compareNow": "Compare now ({{count}})", "clear": "Clear",
-    "search": "Search", "searchPlaceholder": "Search varieties, e.g. RNR, long slender, 120 days",
+    "search": "Search", "searchPlaceholder": "Search varieties",
     "filters": "Filters", "allCategories": "All", "season": "Season", "duration": "Crop duration", "anyDuration": "Any duration",
     "upToDays": "Up to {{count}} days", "noResults": "No varieties match these filters.", "clearFilters": "Clear filters",
     "varieties_one": "{{count}} variety", "varieties_other": "{{count}} varieties",

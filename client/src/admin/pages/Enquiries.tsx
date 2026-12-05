@@ -42,7 +42,7 @@ export default function Enquiries() {
       <div className="adm-toolbar">
         <div className="adm-search">
           <Icon name="search" size={16} />
-          <input className="form-control" placeholder="Name, phone, village, district" defaultValue={sp.get('q') || ''} onChange={(e) => set('q', e.target.value)} />
+          <input className="form-control" placeholder="Name, phone, village…" title="Search by name, phone, village or district" defaultValue={sp.get('q') || ''} onChange={(e) => set('q', e.target.value)} />
         </div>
         <select className="form-select" value={sp.get('status') || ''} onChange={(e) => set('status', e.target.value)} aria-label="Status">
           <option value="">All (except spam)</option>

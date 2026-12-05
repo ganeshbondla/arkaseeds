@@ -351,8 +351,15 @@ $adm-border: #e3e8e1;
   > .form-label { display: block; }
   &:last-of-type { border-bottom: 0; }
 }
-.adm-minmax { max-width: 380px; }
-.adm-season-label { width: 64px; font-size: 0.85rem; color: #555; }
+.adm-minmax { max-width: 380px; > .form-control { min-width: 3.5rem; } }
+.adm-season-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  > .adm-minmax { flex: 1 1 15rem; }
+}
+.adm-season-label { width: 64px; flex: none; font-size: 0.85rem; color: #555; }
 
 .adm-serp {
   padding: 0.9rem 1rem;

@@ -47,13 +47,13 @@ export function Header() {
         </div>
       </div>
       <header className="site-header">
-        <nav className="navbar navbar-expand-lg py-2" aria-label="Main">
+        <nav className="navbar navbar-expand-xl py-2" aria-label="Main">
           <div className="container">
             <Link to={lp(lang)} className="navbar-brand me-auto" aria-label={s?.companyName || 'Arka Seeds'}>
               <LogoMark size={44} />
               <span className="brand-name">ARKA SEEDS</span>
             </Link>
-            <ul className="navbar-nav d-none d-lg-flex flex-row gap-1 me-3">
+            <ul className="navbar-nav d-none d-xl-flex flex-row gap-1 me-3">
               {links.map((l) => (
                 <li className="nav-item" key={l.to}>
                   <NavLink to={l.to} end={l.end} className="nav-link">
@@ -62,11 +62,11 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <LanguageSwitcher className="d-none d-lg-inline-flex me-2" />
-            <button type="button" className="btn btn-primary d-none d-lg-inline-flex btn-icon" onClick={() => openEnquiry()}>
+            <LanguageSwitcher className="d-none d-xl-inline-flex me-2" />
+            <button type="button" className="btn btn-primary d-none d-xl-inline-flex btn-icon" onClick={() => openEnquiry()}>
               <Icon name="send" size={18} /> {t('common.enquireNow')}
             </button>
-            <button type="button" className="btn btn-outline-primary d-lg-none min-tap" aria-label={t('a11y.openMenu')} onClick={() => setOpen(true)}>
+            <button type="button" className="btn btn-outline-primary d-xl-none min-tap" aria-label={t('a11y.openMenu')} onClick={() => setOpen(true)}>
               <Icon name="menu" />
             </button>
           </div>
