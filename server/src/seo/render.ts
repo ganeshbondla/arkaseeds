@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Request, Response } from 'express';
-import { isLang, LANG_META, LANGS, pickText, type Lang, type ProductCardDTO, type ProductDetailDTO, type SiteDTO } from '@arka/shared';
+import { isLang, LANG_META, LANGS, pickText, type ImageDTO, type Lang, type ProductCardDTO, type ProductDetailDTO, type SiteDTO } from '@arka/shared';
 import { config } from '../config';
 import { prisma } from '../db';
 import { esc, jsonForScript } from '../lib/escape';
@@ -23,6 +23,8 @@ interface PageMeta {
   description: string;
   canonicalPath: string | null; // path without lang prefix, e.g. "/seeds/improved-paddy"
   image?: string | null;
+  /** largest above-the-fold image: preloaded so it starts downloading before the JavaScript runs */
+  preload?: { image: ImageDTO; sizes: string } | null;
   type?: 'website' | 'product';
   noindex?: boolean;
   jsonLd: object[];
@@ -142,9 +144,10 @@ async function buildPage(lang: Lang, rest: string[], req: Request): Promise<Page
   if (!section) {
     const featured = queryProducts(catalog, { featured: true });
     initial[api('/products?featured=1', lang)] = { items: featured, total: featured.length };
-    const hero = site.content['home.hero']?.data as { title?: string; subtitle?: string } | undefined;
+    const hero = site.content['home.hero']?.data as { title?: string; subtitle?: string; image?: ImageDTO } | undefined;
     return {
       status: 200,
+      preload: hero?.image ? { image: hero.image, sizes: '100vw' } : null,
       title: defaultTitle,
       description: defaultDesc,
       canonicalPath: '',
@@ -226,6 +229,7 @@ async function buildPage(lang: Lang, rest: string[], req: Request): Promise<Page
         description: desc.slice(0, 300),
         canonicalPath: `/seeds/${a}/${b}`,
         image: p.image?.src,
+        preload: p.images[0] ? { image: p.images[0], sizes: '(max-width: 992px) 90vw, 40vw' } : null,
         type: 'product',
         jsonLd: [
           org,
@@ -304,6 +308,9 @@ function headHtml(meta: PageMeta, lang: Lang, settings: Awaited<ReturnType<typeo
     `<meta name="description" content="${esc(meta.description)}">`,
     meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">',
     url ? `<link rel="canonical" href="${esc(url)}">` : '',
+    meta.preload?.image.src
+      ? `<link rel="preload" as="image" href="${esc(meta.preload.image.src)}"${meta.preload.image.srcset ? ` imagesrcset="${esc(meta.preload.image.srcset)}" imagesizes="${esc(meta.preload.sizes)}"` : ''} fetchpriority="high">`
+      : '',
     ...(meta.canonicalPath !== null && !meta.noindex
       ? [
           ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${config.publicUrl}/${l}${meta.canonicalPath}`)}">`),

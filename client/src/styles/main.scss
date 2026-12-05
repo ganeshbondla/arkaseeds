@@ -52,7 +52,8 @@ img { max-width: 100%; height: auto; }
     &.active, &:hover { color: $arka-green; background: rgba($arka-green, .06); }
   }
 }
-.lang-switch { .btn { font-size: .85rem; padding: .3rem .6rem; } }
+// System fonts for the language names, so an English page doesn't download the Telugu and Hindi web fonts (~240 KB)
+.lang-switch { .btn { font-size: .85rem; padding: .3rem .6rem; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } }
 .lang-switch .btn.active { background: $arka-green; color: #fff; border-color: $arka-green; }
 
 /* ---------- Hero ---------- */

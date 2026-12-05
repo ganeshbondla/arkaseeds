@@ -20,7 +20,7 @@ export const enquirySchema = z.object({
   lang: z.enum(LANGS).default('en'),
   sourceUrl: z.string().max(500).optional().default(''),
   /** honeypot: must stay empty */
-  website: z.string().max(0).optional().default(''),
+  website: z.string().max(500).optional().default(''),
 });
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type EnquiryData = z.output<typeof enquirySchema>;
