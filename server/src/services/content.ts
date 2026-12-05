@@ -28,7 +28,7 @@ function resolve(v: unknown, lang: Lang, media: Map<number, Parameters<typeof im
     for (const [k, x] of Object.entries(v)) {
       if (k.endsWith('MediaId')) {
         const m = typeof x === 'number' ? media.get(x) : undefined;
-        out[k.replace(/MediaId$/, 'Image')] = m ? imageDTO(m, lang) : null;
+        out[k.replace(/MediaId$/, '')] = m ? imageDTO(m, lang) : null;
       } else out[k] = resolve(x, lang, media);
     }
     return out;
