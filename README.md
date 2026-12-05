@@ -18,15 +18,20 @@ Showcase website for **Arka Seeds** (Medchal, Telangana) – *“Agriculture wil
 
 ## Run locally
 
-Requires Node 22 and MySQL/MariaDB.
+Requires Git, Node 22 (20.19+ works) and MySQL 8 / MariaDB 10.6+ (on Windows, XAMPP is the easiest).
 
 ```bash
-npm install
-cp server/.env.example server/.env   # fill in DATABASE_URL, JWT_SECRET, ENCRYPTION_KEY, SEED_ADMIN_*
-npm run db:migrate                    # create tables
+npm install                           # also generates the Prisma client
+cp server/.env.example server/.env    # set NODE_ENV=development, DATABASE_URL, JWT_SECRET, ENCRYPTION_KEY,
+                                      # PUBLIC_URL=http://localhost:5173, UPLOADS_DIR=./uploads, SEED_ADMIN_*
+npm run db:deploy                     # create tables
 npm run db:seed                       # brochure catalogue, images and first admin
 npm run dev                           # API on :4000, site on http://localhost:5173
 ```
+
+On **Windows**, `npm run dev` starts only the API. Use two terminals instead: `npm run dev:server` and `npm run dev:client`.
+If PowerShell says *running scripts is disabled*, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once (or use Command Prompt).
+Keep the project outside OneDrive so `node_modules` isn't synced.
 
 Admin: <http://localhost:5173/admin> with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`.
 
@@ -37,7 +42,8 @@ Admin: <http://localhost:5173/admin> with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSW
 | `npm run dev` | API + Vite dev server with hot reload |
 | `npm run typecheck` | TypeScript in all workspaces |
 | `npm test` | Unit + API tests (needs a database whose name contains `test`, see `TEST_DATABASE_URL`) |
-| `npm run db:migrate` | Create a migration after changing `server/prisma/schema.prisma` |
+| `npm run db:deploy` | Apply database migrations |
+| `npm run db:migrate` | Create a new migration after changing `server/prisma/schema.prisma` (needs `SHADOW_DATABASE_URL`) |
 | `npm run db:seed` | Add brochure data (never overwrites admin edits; `-- --reset-catalog` rebuilds products) |
 | `npm run package:cpanel` | Build everything into `release/` and `release.zip` for cPanel |
 
