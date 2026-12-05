@@ -475,6 +475,15 @@ catalogRouter.get(
   }),
 );
 
+catalogRouter.get(
+  '/media/:id',
+  ah(async (req, res) => {
+    const m = await prisma.media.findUnique({ where: { id: idParam(req) }, include: { _count: { select: { productImages: true, categories: true } } } });
+    if (!m) throw notFound();
+    res.json(m);
+  }),
+);
+
 catalogRouter.post(
   '/media',
   upload.array('files', 10),
