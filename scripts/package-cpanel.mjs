@@ -69,10 +69,20 @@ Full guide: docs/DEPLOY-CPANEL.md in the source repository.
 `,
 );
 
-try {
-  await fs.rm(path.join(root, 'release.zip'), { force: true });
-  run(`zip -qr ../release.zip .`, out);
-  console.log('\nCreated release/ and release.zip');
-} catch {
-  console.log('\nCreated release/ (zip not available – compress the folder yourself)');
+await fs.rm(path.join(root, 'release.zip'), { force: true });
+const entries = (await fs.readdir(out)).map((n) => `"${n}"`);
+const zipCommands =
+  process.platform === 'win32'
+    ? [`tar -a -c -f ../release.zip ${entries.join(' ')}`, `powershell -NoProfile -Command "Compress-Archive -Path ${entries.map((e) => e.replace(/"/g, "'")).join(',')} -DestinationPath ../release.zip -Force"`]
+    : ['zip -qr ../release.zip .'];
+let zipped = false;
+for (const cmd of zipCommands) {
+  try {
+    execSync(cmd, { cwd: out, stdio: 'ignore' });
+    zipped = true;
+    break;
+  } catch {
+    /* try the next tool */
+  }
 }
+console.log(zipped ? '\nCreated release/ and release.zip' : '\nCreated release/ (no zip tool found – right-click the release folder > Send to > Compressed (zipped) folder)');
