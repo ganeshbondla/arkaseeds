@@ -7,17 +7,24 @@ import sharp from 'sharp';
 const out = path.resolve('client/public');
 await fs.mkdir(out, { recursive: true });
 
-const leaves = [-62, -40, -20, 0, 20, 40, 62];
-const fills = ['#7cb342', '#43a047', '#2e7d32', '#1b5e20', '#2e7d32', '#43a047', '#7cb342'];
-const mark = (extra = '') => `<g ${extra}>${leaves
-  .map((a, i) => `<path d="M50 52 C43 40 44 22 50 8 C56 22 57 40 50 52 Z" fill="${fills[i]}" transform="rotate(${a} 50 56)"/>`)
-  .join('')}<path d="M47 60 C30 58 18 66 18 78 C18 88 27 94 38 92" fill="none" stroke="#1c2a1f" stroke-width="7" stroke-linecap="round"/><path d="M53 60 C70 58 82 66 82 78 C82 88 73 94 62 92" fill="none" stroke="#1f5e2e" stroke-width="7" stroke-linecap="round"/></g>`;
+// Vector logo traced from the official artwork (shared with the React <LogoMark /> component)
+const logo = JSON.parse(await fs.readFile(path.resolve('client/src/brand/logo.json'), 'utf8'));
+const [mx, my, mw, mh] = logo.mark.viewBox;
+const markPaths = logo.mark.paths.map((p) => `<path fill="${p.fill}" fill-rule="evenodd" d="${p.d}"/>`).join('');
+const wordPath = (fill = logo.wordmark.fill) => `<path fill="${fill}" fill-rule="evenodd" d="${logo.wordmark.d}"/>`;
+// Mark centred in a 100x100 box, `pad` units from each edge
+const mark = (pad = 0) => {
+  const k = (100 - 2 * pad) / Math.max(mw, mh);
+  const tx = (100 - mw * k) / 2 - mx * k;
+  const ty = (100 - mh * k) / 2 - my * k;
+  return `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})">${markPaths}</g>`;
+};
 
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${mark()}</svg>`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${mark(1)}</svg>`;
 await fs.writeFile(path.join(out, 'favicon.svg'), favicon);
 
-const iconSvg = (pad) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#faf6ea"/>${mark(`transform="translate(${pad} ${pad}) scale(${(100 - 2 * pad) / 100})"`)}</svg>`);
-await sharp(iconSvg(4)).resize(32, 32).png().toFile(path.join(out, 'favicon-32.png'));
+const iconSvg = (pad) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffffff"/>${mark(pad)}</svg>`);
+await sharp(iconSvg(3)).resize(32, 32).png().toFile(path.join(out, 'favicon-32.png'));
 await sharp(iconSvg(10)).resize(180, 180).png().toFile(path.join(out, 'apple-touch-icon.png'));
 await sharp(iconSvg(10)).resize(192, 192).png().toFile(path.join(out, 'icon-192.png'));
 await sharp(iconSvg(10)).resize(512, 512).png().toFile(path.join(out, 'logo-512.png'));
@@ -30,7 +37,7 @@ await fs.writeFile(
       short_name: 'Arka Seeds',
       start_url: '/',
       display: 'standalone',
-      background_color: '#faf6ea',
+      background_color: '#ffffff',
       theme_color: '#1f5e2e',
       icons: [
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -47,11 +54,11 @@ const photo = await sharp('server/prisma/seed/images/cat-paddy.jpg').resize(1200
 const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0b2812" stop-opacity=".95"/><stop offset=".75" stop-color="#0b2812" stop-opacity=".35"/><stop offset="1" stop-color="#0b2812" stop-opacity="0"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <rect x="70" y="150" width="150" height="150" rx="28" fill="#faf6ea"/>
-  <g transform="translate(80 160) scale(1.3)">${mark()}</g>
-  <text x="70" y="390" font-family="Georgia, serif" font-weight="700" font-size="86" fill="#ffffff">ARKA SEEDS</text>
-  <text x="72" y="450" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#f4e7c0">“Agriculture will be shine” with Arka Seeds</text>
-  <text x="72" y="520" font-family="Arial, sans-serif" font-size="28" fill="#e7efe3">Paddy · Maize · Fodder Jowar · Sesamum seeds</text>
+  <rect x="70" y="90" width="300" height="300" rx="36" fill="#ffffff"/>
+  <svg x="95" y="105" width="250" height="270" viewBox="${logo.full.viewBox.join(' ')}">${markPaths}${wordPath()}</svg>
+  <svg x="430" y="190" width="600" height="80" viewBox="${logo.wordmark.viewBox.join(' ')}" preserveAspectRatio="xMinYMid meet">${wordPath('#ffffff')}</svg>
+  <text x="432" y="310" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#f4e7c0">“Agriculture will be shine” with Arka Seeds</text>
+  <text x="72" y="500" font-family="Arial, sans-serif" font-size="30" fill="#e7efe3">Paddy · Maize · Fodder Jowar · Sesamum seeds</text>
 </svg>`);
 await sharp(photo).composite([{ input: overlay }]).jpeg({ quality: 82 }).toFile(path.join(out, 'og-default.jpg'));
 console.log('brand assets written to client/public');

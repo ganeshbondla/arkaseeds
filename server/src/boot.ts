@@ -25,6 +25,13 @@ async function start() {
     const { runSeed } = await import('../prisma/seed/run');
     await runSeed({ imagesDir: path.join(root, 'prisma/seed/images'), log: (m) => console.log(`[seed] ${m}`) });
   }
+  if (flag('AUTO_SEED', true)) {
+    // Newer brochure photos shipped with this release replace the older ones (admin uploads are kept)
+    const { refreshBrochureImages } = await import('../prisma/seed/run');
+    await refreshBrochureImages({ imagesDir: process.env.SEED_IMAGES_DIR || path.join(root, 'prisma/seed/images'), log: (m) => console.log(`[seed] ${m}`) }).catch((e) =>
+      console.error('[seed] photo update skipped:', e),
+    );
+  }
   const { createApp } = await import('./app');
   const app = createApp();
   const port = process.env.PORT || config.PORT;

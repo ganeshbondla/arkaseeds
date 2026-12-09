@@ -4,7 +4,7 @@ import { useSite } from '../app/site';
 import { lp, useLang } from '../lib/lang';
 import { telHref, waLink } from '../lib/format';
 import { Icon } from './Icon';
-import { LogoMark } from './Logo';
+import { LogoMark, Wordmark } from './Logo';
 import { Credit } from './Credit';
 
 export function Footer() {
@@ -23,9 +23,7 @@ export function Footer() {
               <span className="bg-white rounded-3 p-1 d-inline-flex">
                 <LogoMark size={44} />
               </span>
-              <span className="fs-4 fw-bold text-white" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
-                ARKA SEEDS
-              </span>
+              <Wordmark height={20} color="#ffffff" />
             </div>
             <p className="footer-tagline mb-2">{s?.tagline}</p>
             {footerText && <p className="mb-0">{footerText}</p>}

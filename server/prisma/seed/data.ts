@@ -233,17 +233,17 @@ const typeA = { dur: days(130, 135), grain: 'medium_slender', height: [95, 100] 
 
 export const PRODUCTS: SeedProduct[] = [
   { slug: 'arka-1638', category: 'improved-paddy', name: 'Arka 1638', tagline: TAGLINES.premiumPaddy, accentColor: '#1d3f73', image: 'arka-1638', featured: true, packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
-  { slug: 'gouri-18', category: 'improved-paddy', name: 'Gouri 18', tagline: TAGLINES.premiumPaddy, accentColor: '#138a7a', image: 'gouri-18', packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
+  { slug: 'gouri-18', category: 'improved-paddy', name: 'Gouri 18', tagline: TAGLINES.premiumPaddy, accentColor: '#138a7a', image: 'gouri-18-v2', packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
   {
     slug: 'puja-36', category: 'improved-paddy', name: 'Puja 36', tagline: TAGLINES.premiumPaddy, accentColor: '#c8184a', image: 'puja-36', packs: TEN_KG, badges: ALL_BADGES,
     specs: paddy({ dur: days(130, 135), grain: 'medium_slender', height: [90, 95], leaf: W.leafLight, tillers: [19, 20], strong: true, grains: [280, 320], yieldText: W.yieldMS }),
   },
   {
-    slug: 'jo-d10', category: 'improved-paddy', name: 'JO D10', tagline: TAGLINES.shortDuration, accentColor: '#d0263a', image: 'jo-d10', packs: TEN_KG, badges: PADDY_BADGES,
+    slug: 'jo-d10', category: 'improved-paddy', name: 'JO D10', tagline: TAGLINES.shortDuration, accentColor: '#d0263a', image: 'jo-d10-v2', packs: TEN_KG, badges: PADDY_BADGES,
     specs: paddy({ dur: days(110, 115), grain: 'long_slender', height: [90, 95], leaf: W.leafLight, tillers: [19, 20], strong: true, grains: [230, 250], yieldText: W.yieldLS, boiled: true }),
   },
   {
-    slug: '3d-10', category: 'improved-paddy', name: '3D 10', tagline: TAGLINES.shortDuration, accentColor: '#2f8fd0', image: '3d-10', packs: TEN_KG, badges: PADDY_BADGES,
+    slug: '3d-10', category: 'improved-paddy', name: '3D 10', tagline: TAGLINES.shortDuration, accentColor: '#2f8fd0', image: '3d-10-v2', packs: TEN_KG, badges: PADDY_BADGES,
     specs: paddy({ dur: days(115, 120), grain: 'long_slender', height: [90, 95], leaf: W.leafLight, tillers: [19, 20], strong: true, grains: [230, 250], yieldText: W.yieldLS, boiled: true }),
   },
   {
@@ -255,7 +255,7 @@ export const PRODUCTS: SeedProduct[] = [
     specs: paddy({ dur: days(135, 140), grain: 'super_fine', height: [90, 95], leaf: W.leafGreen, tillers: [18, 19], grains: [250, 280], yieldText: W.yieldHigh }),
   },
   {
-    slug: 'sri-101', category: 'improved-paddy', name: 'SRI 101', tagline: TAGLINES.premiumPaddy, accentColor: '#8e1b24', image: 'sri-101', packs: TEN_KG, badges: ALL_BADGES,
+    slug: 'sri-101', category: 'improved-paddy', name: 'SRI 101', tagline: TAGLINES.premiumPaddy, accentColor: '#8e1b24', image: 'sri-101-v2', packs: TEN_KG, badges: ALL_BADGES,
     specs: paddy({ dur: days(130, 135), grain: 'super_fine', height: [90, 95], leaf: W.leafGreen, tillers: [18, 19], grains: [250, 280], yieldText: W.yieldHigh }),
   },
   {
@@ -267,7 +267,7 @@ export const PRODUCTS: SeedProduct[] = [
     specs: paddy(typeA),
   },
   {
-    slug: 'rnr-15048', category: 'improved-paddy', name: 'RNR 15048', alias: t3('Telangana Sona', 'తెలంగాణ సోనా', 'तेलंगाना सोना'), tagline: TAGLINES.premiumPaddy, accentColor: '#173d2a', image: 'rnr-15048', featured: true, packs: TEN_KG, badges: ALL_BADGES,
+    slug: 'rnr-15048', category: 'improved-paddy', name: 'RNR 15048', alias: t3('Telangana Sona', 'తెలంగాణ సోనా', 'तेलंगाना सोना'), tagline: TAGLINES.premiumPaddy, accentColor: '#173d2a', image: 'rnr-15048-v2', featured: true, packs: TEN_KG, badges: ALL_BADGES,
     specs: paddy({ dur: seasonDays([130, 135], [120, 125]), grain: 'long_slender', height: [90, 95], leaf: W.leafLight, tillers: [19, 20], strong: true, grains: [230, 250], yieldText: W.yieldLS, boiled: true }),
   },
   {
@@ -287,7 +287,7 @@ export const PRODUCTS: SeedProduct[] = [
     },
   },
   {
-    slug: 'arka-3366', category: 'hybrid-maize', name: 'Arka 3366', tagline: TAGLINES.maize, accentColor: '#d32f3a', image: 'arka-3366', packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
+    slug: 'arka-3366', category: 'hybrid-maize', name: 'Arka 3366', tagline: TAGLINES.maize, accentColor: '#d32f3a', image: 'arka-3366-v2', packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
     specs: {
       crop_duration: seasonDays([110, 115], [115, 120]),
       plant_height: range(250, 260, W.tall),
@@ -341,7 +341,7 @@ export const PRODUCTS: SeedProduct[] = [
     },
   },
   {
-    slug: 'arka-green-grass', category: 'fodder-jowar', name: 'Arka Green Grass', tagline: TAGLINES.greenGrass, accentColor: '#e08a1e', image: 'arka-green-grass', featured: true, packs: [{ quantity: 5, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
+    slug: 'arka-green-grass', category: 'fodder-jowar', name: 'Arka Green Grass', tagline: TAGLINES.greenGrass, accentColor: '#e08a1e', image: 'arka-green-grass-v2', featured: true, packs: [{ quantity: 5, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
     specs: {
       fodder_type: txt(t3('Multi-cut SSG (sorghum-sudan grass) hybrid', 'మల్టీ-కట్ SSG (జొన్న-సూడాన్ గడ్డి) హైబ్రిడ్', 'मल्टी-कट SSG (ज्वार-सूडान घास) संकर')),
       seed_colour: txt(t3('Red seeded', 'ఎరుపు విత్తనాలు', 'लाल बीज')),

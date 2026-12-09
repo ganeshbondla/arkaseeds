@@ -3,7 +3,7 @@
   "short_name": "Arka Seeds",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf6ea",
+  "background_color": "#ffffff",
   "theme_color": "#1f5e2e",
   "icons": [
     {

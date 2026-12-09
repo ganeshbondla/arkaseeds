@@ -11,7 +11,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { durationBounds, type SpecData } from '@arka/shared';
 import { prisma } from '../../src/db';
-import { processAndStore } from '../../src/services/media';
+import { deleteMediaFiles, processAndStore } from '../../src/services/media';
 import { hashPassword } from '../../src/lib/auth';
 import { BADGES, CATEGORIES, GLOBAL_FIELDS, PRODUCTS, type SeedField } from './data';
 import { CONTENT } from './content';
@@ -157,6 +157,46 @@ export async function runSeed(opts: SeedOptions) {
     log('  ! No admin yet. Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD and run the seed again, or run: npm run admin:create');
   }
 
+  await refreshBrochureImages({ imagesDir: IMAGES_DIR, log });
   log('Done.');
 }
 
+
+/**
+ * Brochure photos are versioned by file name (e.g. gouri-18.jpg -> gouri-18-v2.jpg).
+ * On an existing database, swaps a product's main photo to the newest brochure version, but only while the
+ * product still shows an earlier brochure photo (a photo uploaded in the admin is never replaced).
+ * The old photo is deleted when nothing else uses it. Safe to run on every start.
+ */
+export async function refreshBrochureImages(opts: { imagesDir: string; log?: (m: string) => void }): Promise<number> {
+  IMAGES_DIR = opts.imagesDir;
+  const say = opts.log ?? console.log;
+  const base = (n: string) => n.replace(/\.jpg$/i, '').replace(/-v\d+$/, '');
+  let changed = 0;
+  for (const p of PRODUCTS) {
+    const product = await prisma.product.findUnique({
+      where: { slug: p.slug },
+      include: { images: { include: { media: true }, orderBy: { sortOrder: 'asc' } } },
+    });
+    if (!product) continue;
+    for (const img of product.images) {
+      const old = img.media;
+      if (old.originalName === `${p.image}.jpg` || base(old.originalName) !== base(p.image)) continue;
+      try {
+        await fs.access(path.join(IMAGES_DIR, `${p.image}.jpg`));
+      } catch {
+        continue; // new photo not shipped with this release
+      }
+      const mediaId = await media(p.image, 'products', `${p.name} seed bag`);
+      await prisma.productImage.update({ where: { id: img.id }, data: { mediaId } });
+      const stillUsed = (await prisma.productImage.count({ where: { mediaId: old.id } })) + (await prisma.category.count({ where: { imageId: old.id } }));
+      if (!stillUsed) {
+        await deleteMediaFiles(old);
+        await prisma.media.delete({ where: { id: old.id } });
+      }
+      say(`  ~ ${p.slug}: new brochure photo`);
+      changed++;
+    }
+  }
+  return changed;
+}

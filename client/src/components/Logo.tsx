@@ -1,14 +1,47 @@
-/** Arka Seeds mark: a fan of leaves above two curved strokes (drawn from the brochure logo). */
-export function LogoMark({ size = 40, title }: { size?: number; title?: string }) {
-  const leaves = [-62, -40, -20, 0, 20, 40, 62];
-  const fills = ['#7cb342', '#43a047', '#2e7d32', '#1b5e20', '#2e7d32', '#43a047', '#7cb342'];
+import logo from '../brand/logo.json';
+
+// Vector paths traced from the official Arka Seeds logo (client/src/brand/logo.json).
+const vb = (v: number[]) => v.join(' ');
+const markRatio = logo.mark.viewBox[2]! / logo.mark.viewBox[3]!;
+const wordRatio = logo.wordmark.viewBox[2]! / logo.wordmark.viewBox[3]!;
+
+/** The leaf mark. `size` is the height in pixels. */
+export function LogoMark({ size = 40, title, className }: { size?: number; title?: string; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
-      {leaves.map((a, i) => (
-        <path key={a} d="M50 52 C43 40 44 22 50 8 C56 22 57 40 50 52 Z" fill={fills[i]} transform={`rotate(${a} 50 56)`} />
+    <svg
+      className={className}
+      width={Math.round(size * markRatio)}
+      height={size}
+      viewBox={vb(logo.mark.viewBox)}
+      role={title ? 'img' : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+    >
+      {logo.mark.paths.map((p, i) => (
+        <path key={i} fill={p.fill} fillRule="evenodd" d={p.d} />
       ))}
-      <path d="M47 60 C30 58 18 66 18 78 C18 88 27 94 38 92" fill="none" stroke="#1c2a1f" strokeWidth="7" strokeLinecap="round" />
-      <path d="M53 60 C70 58 82 66 82 78 C82 88 73 94 62 92" fill="none" stroke="#1f5e2e" strokeWidth="7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** "ARKA SEEDS" lettering from the logo. Uses the logo green, or `color` (e.g. white on dark backgrounds). */
+export function Wordmark({ height = 22, color = logo.wordmark.fill, className }: { height?: number; color?: string; className?: string }) {
+  return (
+    <svg className={className} width={Math.round(height * wordRatio)} height={height} viewBox={vb(logo.wordmark.viewBox)} aria-hidden="true">
+      <path fill={color} fillRule="evenodd" d={logo.wordmark.d} />
+    </svg>
+  );
+}
+
+/** Mark above the lettering, as on the packaging. `size` is the total height. */
+export function LogoFull({ size = 120, title = 'Arka Seeds' }: { size?: number; title?: string }) {
+  const [x, y, w, h] = logo.full.viewBox as [number, number, number, number];
+  return (
+    <svg width={Math.round((size * w) / h)} height={size} viewBox={`${x} ${y} ${w} ${h}`} role="img" aria-label={title}>
+      {logo.mark.paths.map((p, i) => (
+        <path key={i} fill={p.fill} fillRule="evenodd" d={p.d} />
+      ))}
+      <path fill={logo.wordmark.fill} fillRule="evenodd" d={logo.wordmark.d} />
     </svg>
   );
 }

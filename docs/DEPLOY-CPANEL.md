@@ -125,6 +125,8 @@ after a quiet period doesn't wait for a cold start.
 3. **Setup Node.js App → Restart**. New database migrations are applied automatically on start.
 
 Uploaded photos are safe because they live in `UPLOADS_DIR`, outside the app folder.
+If a release ships newer brochure bag photos, they replace the old ones on start, but only for products that still show
+the original brochure photo (a photo you uploaded in the admin is never replaced).
 
 ## Maintenance commands
 

@@ -6,7 +6,7 @@ import { useSite } from '../app/site';
 import { lp, useLang } from '../lib/lang';
 import { telHref, waLink } from '../lib/format';
 import { Icon } from './Icon';
-import { LogoMark } from './Logo';
+import { LogoMark, Wordmark } from './Logo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Header() {
@@ -50,8 +50,8 @@ export function Header() {
         <nav className="navbar navbar-expand-xl py-2" aria-label="Main">
           <div className="container">
             <Link to={lp(lang)} className="navbar-brand me-auto" aria-label={s?.companyName || 'Arka Seeds'}>
-              <LogoMark size={44} />
-              <span className="brand-name">ARKA SEEDS</span>
+              <LogoMark size={46} />
+              <Wordmark height={21} className="brand-word" />
             </Link>
             <ul className="navbar-nav d-none d-xl-flex flex-row gap-1 me-3">
               {links.map((l) => (
@@ -75,7 +75,7 @@ export function Header() {
       <Offcanvas show={open} onHide={() => setOpen(false)} placement="end" aria-labelledby="menu-title">
         <Offcanvas.Header closeButton closeLabel={t('nav.close')}>
           <Offcanvas.Title id="menu-title" className="d-flex align-items-center gap-2">
-            <LogoMark size={36} /> <span className="brand-name fw-bold">ARKA SEEDS</span>
+            <LogoMark size={36} /> <Wordmark height={16} />
           </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className="d-flex flex-column gap-3">

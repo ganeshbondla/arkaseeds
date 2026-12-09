@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { LogoMark } from '../../components/Logo';
+import { LogoFull } from '../../components/Logo';
 import { adminApi, errorText, useCredit } from '../api';
 import { Credit } from '../../components/Credit';
 import type { AdminUser } from '../types';
@@ -29,8 +29,8 @@ export default function Login({ onLogin }: { onLogin: (a: AdminUser) => void }) 
     <div className="adm-login">
       <form className="adm-login-card" onSubmit={submit} noValidate>
         <div className="text-center mb-4">
-          <LogoMark size={56} />
-          <h1 className="h4 mt-2 mb-0">Arka Seeds Admin</h1>
+          <LogoFull size={96} />
+          <h1 className="h5 mt-3 mb-0">Admin panel</h1>
           <p className="text-muted small mb-0">Sign in to manage the website</p>
         </div>
         {error && (
