@@ -232,10 +232,10 @@ function paddy(o: {
 const typeA = { dur: days(130, 135), grain: 'medium_slender', height: [95, 100] as [number, number], leaf: W.leafDark, tillers: [22, 25] as [number, number], grains: [350, 370] as [number, number], yieldText: W.yieldMS };
 
 export const PRODUCTS: SeedProduct[] = [
-  { slug: 'arka-1638', category: 'improved-paddy', name: 'Arka 1638', tagline: TAGLINES.premiumPaddy, accentColor: '#1d3f73', image: 'arka-1638', featured: true, packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
+  { slug: 'arka-1638', category: 'improved-paddy', name: 'Arka 1638', tagline: TAGLINES.premiumPaddy, accentColor: '#1d3f73', image: 'arka-1638-v2', featured: true, packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
   { slug: 'gouri-18', category: 'improved-paddy', name: 'Gouri 18', tagline: TAGLINES.premiumPaddy, accentColor: '#138a7a', image: 'gouri-18-v2', packs: TEN_KG, badges: ALL_BADGES, specs: paddy(typeA) },
   {
-    slug: 'puja-36', category: 'improved-paddy', name: 'Puja 36', tagline: TAGLINES.premiumPaddy, accentColor: '#c8184a', image: 'puja-36', packs: TEN_KG, badges: ALL_BADGES,
+    slug: 'puja-36', category: 'improved-paddy', name: 'Puja 36', tagline: TAGLINES.premiumPaddy, accentColor: '#c8184a', image: 'puja-36-v2', packs: TEN_KG, badges: ALL_BADGES,
     specs: paddy({ dur: days(130, 135), grain: 'medium_slender', height: [90, 95], leaf: W.leafLight, tillers: [19, 20], strong: true, grains: [280, 320], yieldText: W.yieldMS }),
   },
   {
@@ -251,7 +251,7 @@ export const PRODUCTS: SeedProduct[] = [
     specs: paddy({ dur: days(130, 135), grain: 'long_slender', height: [85, 90], leaf: W.leafGreen, tillers: [18, 19], grains: [220, 230], yieldText: W.yieldLS, boiled: true }),
   },
   {
-    slug: 'jai-sri-ram-01', category: 'improved-paddy', name: 'Jai Sri Ram - 01', tagline: TAGLINES.premiumPaddy, accentColor: '#5b2a86', image: 'jai-sri-ram-01', featured: true, packs: TEN_KG, badges: ALL_BADGES,
+    slug: 'jai-sri-ram-01', category: 'improved-paddy', name: 'Jai Sri Ram - 01', tagline: TAGLINES.premiumPaddy, accentColor: '#5b2a86', image: 'jai-sri-ram-01-v2', featured: true, packs: TEN_KG, badges: ALL_BADGES,
     specs: paddy({ dur: days(135, 140), grain: 'super_fine', height: [90, 95], leaf: W.leafGreen, tillers: [18, 19], grains: [250, 280], yieldText: W.yieldHigh }),
   },
   {
@@ -306,7 +306,7 @@ export const PRODUCTS: SeedProduct[] = [
     },
   },
   {
-    slug: 'arka-333', category: 'hybrid-maize', name: 'Arka 333', tagline: TAGLINES.maize, accentColor: '#1f4d2b', image: 'arka-333', packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
+    slug: 'arka-333', category: 'hybrid-maize', name: 'Arka 333', tagline: TAGLINES.maize, accentColor: '#1f4d2b', image: 'arka-333-v2', packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
     specs: {
       crop_duration: seasonDays([110, 115], [115, 120]),
       plant_height: range(250, 260, W.tall),
@@ -323,7 +323,7 @@ export const PRODUCTS: SeedProduct[] = [
     },
   },
   {
-    slug: 'arka-6660', category: 'hybrid-maize', name: 'Arka 6660', tagline: TAGLINES.maize, accentColor: '#2a3f9e', image: 'arka-6660', featured: true, packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
+    slug: 'arka-6660', category: 'hybrid-maize', name: 'Arka 6660', tagline: TAGLINES.maize, accentColor: '#2a3f9e', image: 'arka-6660-v2', featured: true, packs: [{ quantity: 4, unit: 'KG' }], badges: ['high_yield', 'pure_seed'],
     specs: {
       crop_duration: seasonDays([110, 115], [115, 120]),
       plant_height: range(240, 250, W.mediumTall),
